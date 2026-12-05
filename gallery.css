@@ -1,0 +1,74 @@
+/* 旅行相册：占满视口的左右分栏。左侧地点介绍，右侧照片主角。
+ * 星露谷像素风：像素边框、暖米黄纸纹、木色描边；照片从手账框里放出来。 */
+
+#album.photo-gallery {
+  padding: 0;
+  width: min(1280px, 96vw);
+  height: min(860px, 94dvh);
+  max-width: 96vw;
+  max-height: 94dvh;
+  overflow: hidden;
+  background: #f7f1dc;
+  border: 4px solid #7a4a22;
+  box-shadow: 10px 10px 0 #30271666;
+}
+.gallery-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); height: 100%; }
+
+/* 左栏：地点介绍 */
+.gallery-side { display: flex; flex-direction: column; min-height: 0; background: #f3e3bb; border-right: 4px solid #7a4a22; }
+.gallery-side-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 3px solid #c99a5b; background: #e9d29c; }
+.gallery-side-head .eyebrow { color: #8a4e1f; font-weight: 700; }
+.gallery-x { font-size: 22px; line-height: 1; padding: 4px 12px; border: 2px solid #7a4a22; background: #fff0c9; }
+.gallery-side-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 18px; }
+.gallery-avatar { width: 74px; height: 82px; margin: 0 auto 14px; background: #fff6df; border: 3px solid #c99a5b; display: grid; place-items: center; image-rendering: pixelated; }
+.gallery-avatar img { width: 64px; height: 70px; image-rendering: pixelated; }
+.gallery-side h2 { font-size: 21px; line-height: 1.4; margin: 0 0 6px; color: #5a3618; overflow-wrap: anywhere; }
+.gallery-side .muted { color: #8a7050; font-size: 13px; margin: 0 0 12px; }
+.gallery-region { display: inline-block; font: 12px/1.6 monospace; letter-spacing: 1px; color: #8a4e1f; background: #fff0c9; border: 2px solid #c99a5b; padding: 2px 9px; margin: 0 0 16px; }
+.gallery-story { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.85; font-size: 14px; color: #57452c; margin: 0 0 14px; }
+.gallery-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.gallery-tags span { font-size: 12px; color: #7a5f35; background: #fff6df; border: 1px dashed #c99a5b; padding: 2px 8px; }
+.gallery-side-foot { display: grid; gap: 8px; padding: 14px 18px; border-top: 3px solid #c99a5b; background: #e9d29c; }
+.gallery-side-foot button { min-height: 42px; }
+
+/* 右栏：照片主角 */
+.gallery-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #efe9d2; }
+.gallery-bar { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 3px solid #c99a5b; background: #f7f1dc; min-height: 52px; }
+.gallery-bar #gallery-count { font: 14px/1.6 monospace; color: #7a5f35; }
+.gallery-bar .gallery-hint { margin-left: auto; font-size: 12px; color: #9a8a6b; }
+.gallery-bar #gallery-back { border: 2px solid #7a4a22; background: #fff0c9; }
+.gallery-cover, .gallery-detail { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; }
+.cover-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px dashed #c99a5b; }
+.cover-head #cover-year { font: 700 22px/1.3 monospace; letter-spacing: 2px; color: #8a4e1f; }
+.cover-head #cover-count { font: 13px/1.6 monospace; color: #7a5f35; }
+
+/* 瀑布流封面：错落多列，照片大小不一，标题+编号在下方 */
+.cover-grid { column-count: 3; column-gap: 14px; }
+.cover-item { display: block; width: 100%; margin: 0 0 14px; padding: 6px 6px 9px; break-inside: avoid; background: #fff8e4; border: 2px solid #b38750; box-shadow: 3px 3px 0 #977b3a22; text-align: left; }
+.cover-item img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: cover; background: #e8dcc0; border: 1px solid #d3b780; }
+.cover-item .cover-cap { display: flex; align-items: baseline; gap: 8px; margin-top: 7px; }
+.cover-item .cover-no { font: 12px/1.4 monospace; color: #a15a2a; }
+.cover-item .cover-name { font-size: 13px; color: #5a3618; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cover-empty { column-count: 1; }
+
+/* 详情页：大图 + 从照片取色的背景 + 信息栏 */
+.gallery-detail { display: flex; gap: 20px; padding: 20px; overflow: hidden; transition: background-color .5s ease, color .5s ease; }
+.gallery-detail[hidden] { display: none; }
+.detail-stage { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.detail-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border: 4px solid #fff8e4; box-shadow: 5px 5px 0 #0003; transition: opacity .28s ease; }
+.detail-stage img.fading { opacity: 0; }
+.detail-info { width: 190px; flex: none; display: flex; flex-direction: column; padding: 18px 16px; background: #fff8e4cc; border: 3px solid #b38750; overflow-y: auto; }
+.detail-no { font: 700 13px/1.6 monospace; letter-spacing: 1px; color: #a15a2a; }
+.detail-title { writing-mode: vertical-rl; text-orientation: upright; font-size: 26px; line-height: 1.35; letter-spacing: 4px; margin: 14px auto; max-height: 320px; color: #5a3618; overflow-wrap: anywhere; }
+.detail-meta { display: grid; gap: 6px; font-size: 12px; color: #7a5f35; margin-bottom: 18px; }
+.detail-palette { display: flex; gap: 5px; margin-top: auto; margin-bottom: 16px; }
+.detail-palette span { flex: 1; height: 34px; border: 2px solid #ffffffaa; box-shadow: 0 0 0 1px #0002; }
+.detail-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.detail-nav button { min-height: 40px; font-size: 13px; padding: 6px; }
+
+@media(max-width:1000px) {
+  .gallery-layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .cover-grid { column-count: 2; }
+  .detail-info { width: 150px; }
+  .detail-title { font-size: 21px; }
+}

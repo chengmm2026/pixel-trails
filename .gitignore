@@ -1,0 +1,19 @@
+# Personal photos and historical previews must never be published.
+/photo/
+/assets/IMG_*.jpg
+/preview/
+/preview-*.png
+/preview-*.jpg
+/.backup*
+# Local-only regression fixtures.
+/*-test.html
+/*.test.cjs
+/fixture-init.js
+/regression-runner.cjs
+# Generated output and editor state.
+/node_modules/
+/dist/
+/.env*
+*.log
+.DS_Store
+Thumbs.db

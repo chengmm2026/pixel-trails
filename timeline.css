@@ -1,0 +1,21 @@
+.timeline-view{min-height:calc(100dvh - 78px);background:#f6edcd;background-image:radial-gradient(#d9dcbf 1px,transparent 1px);background-size:20px 20px;padding:26px 34px 60px}
+.timeline-head{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:3px solid #98683d;margin-bottom:26px}
+.timeline-head>button{flex:0 0 auto}
+.timeline-intro{flex:1;min-width:220px}
+.timeline-intro small{font:11px monospace;letter-spacing:2px;color:#a7834e}
+.timeline-intro h1{font-size:26px;letter-spacing:3px;color:#526a3e;margin:6px 0}
+.timeline-intro p{margin:0;font-size:13px;color:#8c9674}
+.timeline-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#7c7050}
+.timeline-tools label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.timeline-tools select{padding:6px 10px;background:#fff3d0;border:2px solid #9b6a3d;color:#5c4326;max-width:170px}
+.timeline-count{font:13px monospace;color:#825436;background:#fff0c2;border:2px solid #c29e62;padding:6px 10px}
+.tl-group{margin-bottom:34px}
+.tl-month{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:2px;color:#526a3e;border-left:6px solid #9bac77;padding-left:14px;margin:0 0 16px}
+.tl-badge{font:12px monospace;color:#8a795d;background:#fff3d0;border:2px solid #cbb98a;padding:2px 9px;letter-spacing:0}
+.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.tl-card{display:flex;flex-direction:column;padding:8px;background:#fff3d0;border:3px solid #9b6a3d;box-shadow:3px 3px 0 #b8a170;text-align:left;transition:transform .15s,box-shadow .15s}
+.tl-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #b8a170;background:#fff8e0}
+.tl-card img{display:block;width:100%;height:120px;object-fit:cover;background:#e4e5cf;border:2px solid #d2c196}
+.tl-cap{display:block;margin-top:8px;font-size:12px;color:#7c7050;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timeline-empty{text-align:center;color:#8c826b;font-size:14px;padding:70px 20px}
+@media(max-width:800px){.timeline-view{padding:14px 12px 40px}.timeline-head{gap:12px}.timeline-tools{width:100%}.tl-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.tl-card img{height:92px}.timeline-intro h1{font-size:21px}}

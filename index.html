@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-auth-pending>
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>像素足迹 · 把回忆留在地图上</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>html[data-auth-pending] body{visibility:hidden}</style>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="geo.js"></script>
+  <script defer src="regions.js"></script>
+  <script defer src="pixel-icons.js"></script>
+  <script defer src="map-labels.js"></script>
+  <script defer src="memories.js"></script>
+  <script defer src="auth.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="trips.js"></script>
+  <script defer src="timeline.js"></script>
+  <script defer src="backup.js"></script>
+  <script defer src="journey.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="bootstrap.js"></script>
+</head>
+<body>
+  <div id="startup-status" role="status">正在打开旅行地图，请稍候……</div>
+  <header><a class="brand" href="./"><span class="brand-icon">⚑</span><span>像素足迹<small>PIXEL TRAILS · 旅行手记</small></span></a><span class="header-note">每一站，都值得收藏。</span><div class="account-menu"><span id="current-account"></span><button id="logout" type="button">退出登录</button></div><button id="add" class="primary">＋ 留下足迹</button></header>
+
+  <section id="atlas-home" class="atlas-layout">
+    <aside class="travel-sidebar">
+      <button id="wardrobe-button" class="traveler-card" aria-label="修改旅行者形象"><canvas id="home-avatar" width="80" height="90"></canvas><span><small>我的旅行者</small><strong id="traveler-name">小小旅行者</strong><em>点击修改形象</em></span><span class="edit-pencil">✎</span></button>
+      <section id="demo-guide" class="demo-guide" hidden><strong>正在体验示例</strong><p>虚构行程与手记 · 公开授权照片<br>可以编辑体验，重置仅影响示例。</p><button id="demo-replay" class="primary wide">① 天津慢游回放</button><button id="demo-cross-replay" class="primary wide">② 新疆 → 上海回放</button><button id="demo-wall" class="wide">③ 浏览照片与手记</button><button id="demo-reset" class="wide">重置示例</button><a href="./demo-credits.html" target="_blank" rel="noopener">照片作者与许可 ↗</a></section><div class="intro-copy"><small>YOUR TRAVEL ATLAS</small><h1>把走过的地方，<br>一一点亮。</h1><p>从一座城市出发，<br>慢慢收藏整个世界。</p></div>
+      <div class="atlas-stats"><div><strong id="lit-count">—</strong><span>点亮省级地区</span></div><div><strong id="all-photos">—</strong><span>旅行照片</span></div></div>
+      <button id="home-add" class="primary wide">＋ 记录一段旅行</button>
+      <a id="demo-start" class="demo-entry" href="./index.html?demo=1">体验示例旅程 →</a>
+      <button id="open-trips" class="wide">我的行程 · 整理旅行</button>
+      <button id="open-timeline" class="wide">▣ 照片墙 · 按时间回顾</button>
+
+      <div class="visited-heading">我的足迹 <span id="progress-text"></span></div><div id="visited-list"></div>
+      <div class="storage-hint">回忆保存在当前浏览器。<button id="manage-data">管理地点与备份</button><button id="legacy-import" hidden>导入升级前的旅行记录</button></div>
+    </aside>
+    <section class="atlas-panel"><div class="atlas-toolbar"><nav><button id="national-home">中国</button><span id="region-breadcrumb"></span></nav><div class="legend"><span class="legend-lit"></span>已点亮 <span class="legend-unlit"></span>待探索</div></div>
+      <div class="atlas-heading"><h2 id="atlas-title">我的中国足迹</h2><p id="atlas-subtitle">悬停看足迹，点击省份开始探索</p></div>
+      <div class="map-explorer"><div id="province-stage"><svg id="province-map" viewBox="0 0 900 680" role="group" aria-label="可交互的中国省份地图"></svg><div id="street-panel" hidden><div id="map"></div><div id="map-tip" class="map-tip">点击景点标记查看相册</div><button id="cancel-add" hidden>取消选点</button></div><div id="province-tip" role="status" hidden></div><div id="map-loading">正在展开旅行地图……</div></div><section id="region-picker" class="region-picker" aria-label="地区选择"><div class="region-picker-header"><h3 id="region-picker-title">选择省份</h3><input id="region-search" type="search" placeholder="查找地区" aria-label="查找地区"></div><p>小区域也可从列表进入。</p><div id="region-buttons" class="region-buttons"></div></section></div>
+      <div id="region-details" hidden><div><strong id="region-summary"></strong><span id="region-note"></span></div><button id="region-add">在这里记录旅行</button></div>
+      <div class="atlas-footer"><span>✦ 旅行地图示意 · 边界附近位置仅供参考</span><small>省界数据：<a href="https://datav.aliyun.com/portal/school/atlas/atlas_publish" target="_blank" rel="noopener">DataV.GeoAtlas</a></small></div>
+    </section>
+  </section>
+
+  <section id="timeline-view" class="timeline-view" hidden>
+    <div class="timeline-head">
+      <button id="timeline-back">返回地图</button>
+      <div class="timeline-intro"><small>YOUR PHOTO MEMORIES</small><h1>照片墙</h1><p>把走过的每一处，都钉成一张拍立得。</p></div>
+      <div class="timeline-tools"><label>行程 <select id="filter-trip"><option value="all">全部行程</option></select></label><label>省份 <select id="filter-province"><option value="all">全部</option></select></label><label>城市 <select id="filter-city"><option value="all">全部</option></select></label><label>地点 <select id="filter-place"><option value="all">全部</option></select></label><label>年份 <select id="filter-year"><option value="all">全部</option></select></label><label>月份<select id="filter-month"><option value="">全部</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></label><label>标签<select id="filter-tag"><option value="all">全部</option></select></label><label>搜索回忆<input id="memory-search" type="search" placeholder="地点、手记、行程或标签"></label><button id="clear-filters">清空筛选</button><span id="timeline-count" class="timeline-count"></span></div>
+    </div>
+    <div id="timeline-content" class="timeline-content"></div>
+    <p class="timeline-empty" id="timeline-empty" hidden>还没有照片。回到地图，在足迹里添加照片后，它们会出现在这里。</p>
+  </section>
+
+  <dialog id="journey-dialog" class="cinema">
+    <div class="section-head"><div><span class="eyebrow">REPLAY THE JOURNEY</span><h2 id="journey-title"></h2></div><button data-close="journey-dialog">关闭</button></div>
+    <p id="journey-story"></p>
+    <div class="cinema-layout">
+      <div class="cinema-left">
+        <svg id="journey-map" viewBox="0 0 800 500" role="img" aria-label="行程地图与站点顺序"></svg>
+        <div class="journey-controls"><button id="journey-prev">上一站</button><button id="journey-play" class="primary">播放旅程</button><button id="journey-next">下一站</button><button id="journey-edit">编辑行程</button></div>
+        <div id="journey-stops"></div>
+      </div>
+      <div class="cinema-right">
+        <div class="film-head"><span class="film-label">▤ 旅程胶片</span><span class="film-tip" id="film-tip">悬停暂停 · 可向右拖动</span></div>
+        <div id="film-strip" class="film-strip"><div id="film-track" class="film-track"></div></div>
+        <section id="journey-current" aria-live="polite"></section>
+      </div>
+    </div>
+  </dialog><dialog id="trips-dialog"><div class="section-head"><h2>我的行程</h2><button data-close="trips-dialog">关闭</button></div><button id="new-trip" class="primary">新建行程</button><div id="trip-list"></div></dialog>
+  <dialog id="trip-editor"><form id="trip-form"><div class="section-head"><h2>整理行程</h2><button type="button" data-close="trip-editor">关闭</button></div><div class="trip-body"><label>行程名称<input id="trip-name" maxlength="60" required placeholder="例如：国庆天津三天"></label><div class="form-row"><label>开始日期<input id="trip-start" type="date"></label><label>结束日期<input id="trip-end" type="date"></label></div><label>行程故事<textarea id="trip-story" maxlength="2000" rows="3"></textarea></label><fieldset><legend>这次旅行的足迹</legend><p class="muted">从已有足迹里按「省份 → 城市 → 地点」勾选，选中的构成这次行程。每个足迹只归入一段行程，跨行程勾选会移动归属。</p><div id="trip-members" class="trip-members"></div></fieldset></div><div class="trip-actions"><p id="trip-error" role="alert"></p><button type="button" id="trip-delete">删除行程</button><button class="primary" id="trip-save">保存行程</button></div></form></dialog>
+  <dialog id="records-dialog"><div class="section-head"><h2>我的旅行记录</h2><button data-close="records-dialog">关闭</button></div><p><strong id="places-count">0</strong> 个地点 · <strong id="photos-count">0</strong> 张照片</p><div id="places" class="places"></div><div class="backup"><button id="export">导出备份</button><label class="button">导入备份<input id="import" type="file" accept="application/json" hidden></label></div><p class="muted">照片仅保存在当前浏览器，请定期导出备份。</p></dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="place-form">
+      <div class="section-head editor-header"><h2 id="editor-title">留下一枚足迹</h2><button type="button" data-close="editor" aria-label="关闭">×</button></div>
+      <div class="editor-body">
+        <p id="coordinates" class="muted"></p>
+        <label>地点名称<input id="place-name" maxlength="60" required placeholder="给这个地方起个名字"></label>
+        <div class="form-row"><label>旅行日期<input id="place-date" type="date"></label><label>地图图标<select id="place-icon"><option value="flag">小旗帜</option><option value="tree">树木</option><option value="house">小屋</option><option value="camera">相机</option></select></label></div>
+        <div id="icon-choice-preview" class="icon-choice-preview" aria-live="polite"></div>
+        <div class="form-row"><label>省份<select id="place-province"><option value="">未填写</option></select></label><label>城市<select id="place-city"><option value="">未填写</option></select></label></div>
+        <label>所属行程<select id="place-trip"><option value="">暂不归入行程</option></select></label>
+        <label>回忆标签<input id="place-tags" maxlength="260" placeholder="海边，家人，美食（逗号分隔，最多12个）"></label><label>旅行手记<textarea id="place-story" maxlength="2000" rows="3" placeholder="记下那天值得记住的小事……"></textarea></label>
+        <label class="upload">＋ 添加照片<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>最多 9 张；自动压缩。支持 JPG、PNG、WebP。</small></label>
+        <div id="photo-preview" class="photo-preview"></div>
+      </div>
+      <div class="editor-actions"><p id="form-error" role="alert"></p><div class="editor-action-buttons"><button type="button" data-close="editor">取消</button><button id="save" class="primary" type="submit">把回忆留在这里</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="album" class="photo-gallery" aria-labelledby="album-title">
+    <div class="gallery-layout">
+      <aside class="gallery-side">
+        <div class="gallery-side-head"><span class="eyebrow">A LITTLE MEMORY</span><button data-close="album" class="gallery-x" aria-label="关闭相册">×</button></div>
+        <div class="gallery-side-scroll">
+          <div class="gallery-avatar"><img id="album-avatar" alt="旅行者"></div>
+          <h2 id="album-title"></h2>
+          <p id="album-date" class="muted"></p>
+          <p id="album-region" class="gallery-region"></p>
+          <p id="album-story" class="gallery-story"></p>
+          <div id="album-tags" class="gallery-tags"></div>
+        </div>
+        <div class="gallery-side-foot"><button id="edit">编辑足迹</button><button id="move">移动位置</button><button id="delete" class="danger">删除足迹</button></div>
+      </aside>
+      <div class="gallery-main">
+        <header class="gallery-bar"><button id="gallery-back" hidden>← 返回封面</button><span id="gallery-count"></span><span class="gallery-hint">点击照片查看大图</span></header>
+        <div id="gallery-cover" class="gallery-cover"><div class="cover-head"><span id="cover-year"></span><span id="cover-count"></span></div><div id="album-photos" class="cover-grid"></div></div>
+        <div id="gallery-detail" class="gallery-detail" hidden><div class="detail-stage"><img id="detail-photo" alt="旅行照片"></div><aside class="detail-info"><span id="detail-no" class="detail-no"></span><h3 id="detail-title" class="detail-title"></h3><div class="detail-meta"><span id="detail-region"></span><span id="detail-date"></span></div><div class="detail-palette" id="detail-palette"></div><div class="detail-nav"><button id="detail-prev">上一张</button><button id="detail-next">下一张</button></div></aside></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="lightbox"><button data-close="lightbox" aria-label="关闭大图">关闭</button><img id="large-photo" alt="旅行照片大图"><div class="lightbox-nav"><button id="previous">上一张</button><span id="photo-number"></span><button id="next">下一张</button></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body></html>

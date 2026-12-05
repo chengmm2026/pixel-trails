@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 像素足迹</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="auth.css">
+<script defer src="auth.js"></script><script defer src="auth-page.js"></script></head>
+<body class="auth-page"><main class="auth-layout">
+<section class="auth-landscape" aria-label="旅行手记介绍">
+<a class="brand" href="./login.html"><span class="brand-icon">⚑</span><span>像素足迹<small>PIXEL TRAILS · 旅行手记</small></span></a>
+<div class="auth-intro"><small>YOUR NEXT CHAPTER</small><h1>把走过的地方，<br>慢慢收藏。</h1><p>一张照片，一段故事。<br>登录你的旅行手记，继续点亮世界。</p></div>
+<div class="auth-postcard" aria-hidden="true"><span>TRAVEL JOURNAL</span><svg viewBox="0 0 400 175"><path d="M20 145H380V160H20Z" fill="#b6c58a"/><path d="M35 140V100H45V80H55V60H65V80H75V100H85V140ZM300 140V110H310V90H320V70H330V90H340V110H350V140Z" fill="#527247"/><path d="M120 150L180 95L240 145L295 112" fill="none" stroke="#ad8147" stroke-width="4" stroke-dasharray="6 8"/><path d="M173 95V53H201V72H178" fill="#c37b43" stroke="#735533" stroke-width="3"/><path d="M230 145V116H253V145" fill="#edc279" stroke="#735533" stroke-width="3"/><path d="M221 116L241 96L262 116Z" fill="#ae6541"/></svg><p>下一站，收藏新的回忆。</p></div>
+<span class="auth-landscape-footer">每一站，都值得收藏。</span>
+</section>
+<section class="auth-card"><div class="auth-tabs" role="tablist" aria-label="账号操作"><button id="login-tab" role="tab" aria-selected="true" type="button">登录</button><button id="register-tab" role="tab" aria-selected="false" type="button">注册</button></div>
+<small class="auth-eyebrow">LOCAL TRAVELER</small><h2 id="auth-title">欢迎回到你的旅行地图</h2><p id="auth-description">输入本地账号，继续整理沿途的回忆。</p>
+<form id="auth-form">
+<label for="account-name">账号名</label><input id="account-name" name="username" autocomplete="username" maxlength="20" required placeholder="中文、字母、数字或下划线" aria-describedby="name-hint"><small id="name-hint">3–20个字；英文字母不区分大小写。</small>
+<label for="account-password">密码</label><input id="account-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required placeholder="8–72个字符">
+<div id="confirm-row" hidden><label for="account-confirm">确认密码</label><input id="account-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" disabled placeholder="再输入一次密码"></div>
+<p id="auth-error" class="auth-error" role="alert"></p><button id="auth-submit" class="primary" type="submit">登录，打开旅行地图</button>
+</form>
+<a class="demo-entry" href="./index.html?demo=1">先体验示例，无需注册 →<small>天津慢游 / 新疆 → 上海 · 照片与行程回放</small></a><div class="auth-local-note"><strong>本地演示账号</strong><p>账号和旅行记录仅保存在当前浏览器，不跨设备同步。清除网站数据会移除账号与记录，请定期导出旅行备份。</p><small>请使用单独的演示密码。此处没有云端找回密码服务。</small></div>
+</section></main></body></html>
